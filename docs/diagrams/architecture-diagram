@@ -1,0 +1,66 @@
+// FEDRAL.AI System Architecture
+digraph {
+	rankdir=TB size="12,16"
+	node [fontname=Arial shape=box style="rounded,filled"]
+	subgraph cluster_presentation {
+		color=lightblue2 label="Presentation Layer - Admin Dashboard"
+		Dashboard [label="Dashboard
+(React)" fillcolor=lightblue]
+		Experiments [label="Experiments
+Page" fillcolor=lightblue]
+		Clients [label="Clients
+Page" fillcolor=lightblue]
+		Compliance [label="Compliance
+Page" fillcolor=lightblue]
+	}
+	subgraph cluster_application {
+		color=lightgreen2 label="Application Layer - Backend Server (FastAPI)"
+		API [label="REST API
+Endpoints" fillcolor=lightgreen]
+		FL_Service [label="Federated
+Learning
+Service" fillcolor=lightgreen]
+		Aggregator [label="Aggregation
+Service" fillcolor=lightgreen]
+		Privacy [label="Differential
+Privacy" fillcolor=lightgreen]
+	}
+	subgraph cluster_data {
+		color=lightyellow2 label="Data Layer"
+		SQLite [label="SQLite
+Database" fillcolor=lightyellow]
+		Models [label="Model
+Artifacts" fillcolor=lightyellow]
+		Audit [label="Audit
+Logs" fillcolor=lightyellow]
+	}
+	subgraph cluster_client {
+		color=lightgray2 label="Client Layer - Desktop Agent"
+		DataLoader [label="Data
+Loader" fillcolor=lightgray]
+		Trainer [label="Local
+Training
+(PyTorch)" fillcolor=lightgray]
+		PrivacyClient [label="Differential
+Privacy" fillcolor=lightgray]
+	}
+	Hospital [label="Hospital
+System" fillcolor=lightpink shape=ellipse]
+	Dashboard -> API
+	Experiments -> API
+	Clients -> API
+	Compliance -> API
+	API -> FL_Service
+	API -> Aggregator
+	API -> Privacy
+	FL_Service -> SQLite
+	Aggregator -> SQLite
+	FL_Service -> Models
+	Aggregator -> Models
+	API -> Audit
+	DataLoader -> Trainer
+	Trainer -> PrivacyClient
+	PrivacyClient -> API
+	Hospital -> DataLoader
+	PrivacyClient -> Hospital
+}
